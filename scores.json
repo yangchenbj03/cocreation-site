@@ -1,0 +1,42 @@
+[
+  {
+    "name": "第1组「大盘小低」",
+    "rounds": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "likes": 0
+  },
+  {
+    "name": "第2组「大盘小高」",
+    "rounds": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "likes": 0
+  },
+  {
+    "name": "第3组「商务小低」",
+    "rounds": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "likes": 0
+  },
+  {
+    "name": "第4组「商务小高」",
+    "rounds": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "likes": 0
+  }
+]

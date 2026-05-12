@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自拼低价共创</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        :root{--bg:#fafafa;--card:#fff;--text:#1a1a2e;--text2:#64748b;--accent:#6366f1;--accent2:#8b5cf6;--border:#e2e8f0;--radius:18px;--shadow:0 4px 24px rgba(0,0,0,0.04);--shadow-lg:0 12px 48px rgba(0,0,0,0.07);}
+        body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','PingFang SC',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;}
+
+        .nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(250,250,250,0.85);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border);padding:0 24px;}
+        .nav-inner{max-width:1100px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;}
+        .nav-brand{font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .nav-tabs{display:flex;gap:2px;background:#f1f5f9;padding:4px;border-radius:14px;}
+        .nav-tabs button{border:none;background:none;padding:8px 20px;border-radius:10px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.3s;}
+        .nav-tabs button:hover{color:var(--text);}
+        .nav-tabs button.active{background:white;color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,0.06);font-weight:600;}
+
+        .container{max-width:1000px;margin:0 auto;padding:88px 24px 80px;}
+        .page{display:none;animation:slideUp 0.5s cubic-bezier(0.16,1,0.3,1);}
+        .page.active{display:block;}
+        @keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+        .page-hd{text-align:center;margin-bottom:48px;padding-top:32px;}
+        .page-hd .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:24px;font-size:12px;font-weight:600;margin-bottom:20px;}
+        .badge-1{background:#ede9fe;color:#7c3aed;}.badge-2{background:#fce7f3;color:#db2777;}.badge-3{background:#dbeafe;color:#2563eb;}.badge-4{background:#d1fae5;color:#059669;}
+        .page-hd h1{font-size:42px;font-weight:800;letter-spacing:-0.03em;margin-bottom:14px;line-height:1.2;}
+        .page-hd p{font-size:17px;color:var(--text2);max-width:520px;margin:0 auto;}
+
+        .sub-tabs{display:flex;gap:4px;justify-content:center;margin-bottom:40px;flex-wrap:wrap;}
+        .sub-tabs button{border:none;background:#f1f5f9;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.25s;}
+        .sub-tabs button:hover{background:#e2e8f0;color:var(--text);}
+        .sub-tabs button.active{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;box-shadow:0 4px 12px rgba(99,102,241,0.25);}
+        .sub-page{display:none;animation:slideUp 0.4s ease;}
+        .sub-page.active{display:block;}
+
+        .sec{margin-bottom:48px;}
+        .sec-title{font-size:22px;font-weight:700;margin-bottom:6px;}
+        .sec-sub{font-size:14px;color:var(--text2);margin-bottom:20px;}
+        .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);transition:transform 0.3s,box-shadow 0.3s;}
+        .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+        .profile-card{margin-bottom:20px;}
+        .profile-card h4{font-size:16px;font-weight:700;margin-bottom:4px;}
+        .profile-card .owner{font-size:12px;color:var(--text2);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+        .ch-row{padding:14px 0;border-bottom:1px solid #f1f5f9;}
+        .ch-row:last-child{border-bottom:none;}
+        .ch-name{font-size:14px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+        .ch-name .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+        .ch-desc{font-size:13px;color:var(--text2);padding-left:14px;line-height:1.6;}
+        .ch-desc a{color:var(--accent);text-decoration:none;font-size:12px;font-weight:500;display:inline-block;margin-top:4px;}
+        .ch-desc a:hover{text-decoration:underline;}
+
+        .script-section{margin-bottom:10px;}
+        .script-toggle{width:100%;background:white;border:1px solid var(--border);border-radius:14px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:14px;font-weight:600;color:var(--text);transition:all 0.2s;box-shadow:0 2px 8px rgba(0,0,0,0.02);}
+        .script-toggle:hover{box-shadow:var(--shadow);}
+        .script-toggle .arrow{transition:transform 0.3s;font-size:12px;color:var(--text2);}
+        .script-toggle.open{border-radius:14px 14px 0 0;border-bottom:none;}
+        .script-toggle.open .arrow{transform:rotate(180deg);}
+        .script-body{display:none;background:white;border:1px solid var(--border);border-top:none;border-radius:0 0 14px 14px;padding:20px 22px;font-size:13px;color:var(--text2);line-height:1.8;}
+        .script-body.open{display:block;}
+
+        .comp-banner{background:linear-gradient(135deg,#f5f3ff 0%,#fdf2f8 50%,#eff6ff 100%);border:1px solid #e9d5ff;border-radius:var(--radius);padding:36px;text-align:center;margin-bottom:24px;}
+        .comp-banner h4{font-size:18px;font-weight:700;margin-bottom:12px;}
+        .comp-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;}
+        .comp-tag{padding:6px 14px;border-radius:10px;font-size:12px;font-weight:600;background:white;color:#7c3aed;box-shadow:0 2px 8px rgba(124,58,237,0.08);}
+
+        .embed-wrap{margin-bottom:24px;}
+        .embed-wrap .embed-link{display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;padding:8px 16px;background:#eef2ff;border-radius:10px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;transition:all 0.2s;}
+        .embed-wrap .embed-link:hover{background:#e0e7ff;}
+        .embed-frame{width:100%;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+        .embed-frame iframe{width:100%;height:750px;border:none;}
+
+        /* Groups - redesigned */
+        .group-section{margin-bottom:36px;}
+        .group-header{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:16px;padding:20px 28px;margin-bottom:16px;}
+        .group-header h4{font-size:16px;font-weight:800;color:#4338ca;margin-bottom:6px;}
+        .group-header p{font-size:13px;color:#6366f1;line-height:1.5;}
+        .group-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .group-card{background:white;border:2px solid #c7d2fe;border-radius:20px;padding:28px;box-shadow:0 6px 24px rgba(99,102,241,0.08);position:relative;overflow:hidden;}
+        .group-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#6366f1,#8b5cf6);}
+        .group-card.pink{border-color:#f9a8d4;}
+        .group-card.pink::before{background:linear-gradient(90deg,#ec4899,#f472b6);}
+        .group-card h5{font-size:16px;font-weight:800;color:var(--accent);margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #eef2ff;letter-spacing:-0.01em;}
+        .group-card.pink h5{color:#db2777;border-color:#fce7f3;}
+        .group-card .member-list{display:flex;flex-wrap:wrap;gap:8px;}
+        .group-card .member-tag{padding:8px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;font-weight:500;color:var(--text);transition:all 0.2s;}
+        .group-card .member-tag:hover{background:#eef2ff;border-color:#c7d2fe;}
+        .group-card.pink .member-tag:hover{background:#fdf2f8;border-color:#f9a8d4;}
+
+        /* VIP Section */
+        .vip-section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;}
+        .vip-card{background:white;border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;box-shadow:var(--shadow);border:2px solid transparent;}
+        .vip-card.guest{border-color:#fbbf24;background:linear-gradient(135deg,#fffbeb,#fff);}
+        .vip-card.support{border-color:#34d399;background:linear-gradient(135deg,#ecfdf5,#fff);}
+        .vip-icon{font-size:28px;}
+        .vip-info h5{font-size:15px;font-weight:700;margin-bottom:2px;}
+        .vip-info p{font-size:12px;color:var(--text2);}
+        .vip-names{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:4px;}
+        .vip-tag{padding:10px 20px;border-radius:12px;font-size:14px;font-weight:700;letter-spacing:0.02em;}
+        .guest-tag{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;box-shadow:0 2px 8px rgba(251,191,36,0.2);}
+        .support-tag{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46;box-shadow:0 2px 8px rgba(52,211,153,0.2);}
+
+        /* Schedule - Card Style */
+        .sch-block{margin-bottom:24px;}
+        .sch-day-bar{display:flex;align-items:center;gap:12px;padding:16px 24px;border-radius:16px 16px 0 0;font-weight:600;}
+        .prep-bar{background:linear-gradient(135deg,#e0e7ff,#c7d2fe);color:#3730a3;}
+        .day1-bar{background:linear-gradient(135deg,#dbeafe,#bfdbfe);color:#1e40af;}
+        .day2-bar{background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#9d174d;}
+        .follow-bar{background:linear-gradient(135deg,#d1fae5,#a7f3d0);color:#065f46;}
+        .sch-day-icon{font-size:20px;}
+        .sch-day-label{font-size:16px;font-weight:800;}
+        .sch-day-desc{font-size:13px;opacity:0.8;margin-left:auto;font-weight:500;}
+        .sch-items{background:white;border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px;overflow:hidden;box-shadow:var(--shadow);}
+        .sch-item{display:flex;align-items:stretch;border-bottom:1px solid #f1f5f9;transition:background 0.2s;}
+        .sch-item:last-child{border-bottom:none;}
+        .sch-item:hover{background:#fafbff;}
+        .sch-item.rest{background:#f8fafc;}
+        .sch-item.rest .sch-content{color:var(--text2);font-style:italic;}
+        .sch-item.highlight-item{background:linear-gradient(135deg,#fef2f2,#fff);}
+        .sch-time{min-width:120px;padding:16px 20px;font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;border-right:2px solid #f1f5f9;}
+        .sch-detail{padding:16px 20px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;}
+        .sch-topic{font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em;padding:3px 10px;background:#eef2ff;border-radius:6px;display:inline-block;width:fit-content;margin-bottom:4px;}
+        .sch-content{font-size:14px;color:var(--text);line-height:1.6;}
+        .sch-highlight{color:#dc2626;font-weight:800;font-size:15px;}
+        .schedule-note{margin-top:20px;padding:16px 20px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;border-radius:14px;font-size:13px;color:#92400e;text-align:center;font-weight:500;}
+
+        /* Goals */
+        .goal-hero{background:linear-gradient(135deg,#eef2ff 0%,#fdf2f8 100%);border:1px solid #e0e7ff;border-radius:var(--radius);padding:44px;text-align:center;margin-bottom:32px;}
+        .goal-hero h3{font-size:32px;font-weight:800;background:linear-gradient(135deg,#4f46e5,#db2777);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px;}
+        .goal-hero p{font-size:15px;color:var(--text2);}
+        .goal-item{background:white;border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:var(--shadow);}
+        .goal-item h4{font-size:16px;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+        .goal-item .goal-main{font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;padding-left:4px;}
+        .goal-item ul{list-style:none;padding-left:20px;}
+        .goal-item li{font-size:14px;color:var(--text2);padding:8px 0;border-bottom:1px solid #f8fafc;padding-left:16px;position:relative;}
+        .goal-item li::before{content:'';position:absolute;left:0;top:50%;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:translateY(-50%);}
+        .goal-item li:last-child{border-bottom:none;}
+
+        /* Background Page */
+        .bg-hero{background:linear-gradient(135deg,#fef2f2,#fff1f2);border:2px solid #fca5a5;border-radius:var(--radius);padding:28px 32px;margin-bottom:28px;text-align:center;}
+        .bg-hero-title{font-size:13px;font-weight:700;color:#dc2626;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+        .bg-hero-text{font-size:14px;color:#991b1b;line-height:1.8;}
+        .bg-evidence{margin-bottom:28px;}
+        .bg-evidence h4{font-size:16px;font-weight:700;margin-bottom:16px;padding-left:4px;}
+        .bg-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+        .bg-card{background:white;border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);}
+        .bg-card-label{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.03em;margin-bottom:6px;}
+        .bg-card-stat{font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+        .bg-card-stat .red{color:#dc2626;}.bg-card-stat .green{color:#059669;}.bg-card-stat .num{color:var(--accent);}
+        .bg-card-note{font-size:11px;color:var(--text2);line-height:1.5;}
+        .bg-conclusion{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border:1px solid #c7d2fe;border-radius:var(--radius);padding:24px 28px;}
+        .bg-conclusion-icon{font-size:28px;line-height:1;}
+        .bg-conclusion h4{font-size:15px;font-weight:700;color:#4338ca;margin-bottom:6px;}
+        .bg-conclusion p{font-size:13px;color:#4338ca;line-height:1.7;}
+
+        /* Conclusion Box */
+        .conclusion-box{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:24px;box-shadow:var(--shadow);}
+        .conclusion-box.compact{padding:20px;}
+        .conclusion-header{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:2px solid #f1f5f9;}
+        .conclusion-icon{font-size:18px;}
+        .conclusion-header h4{font-size:15px;font-weight:700;}
+        .conclusion-grid{display:grid;gap:10px;}
+        .conclusion-item{padding:10px 14px;background:#f8fafc;border-radius:10px;border-left:3px solid var(--accent);}
+        .conclusion-label{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.03em;margin-bottom:3px;}
+        .conclusion-text{font-size:12px;color:var(--text);line-height:1.6;}
+
+        /* Standard Row */
+        .std-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+        .std-row-item{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;transition:all 0.3s;}
+        .std-row-item:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+        .std-row-num{font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+        .std-row-item h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+        .std-row-item p{font-size:12px;color:var(--text2);line-height:1.6;}
+
+        /* Direction Cards */
+        .direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .direction-card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:all 0.3s;}
+        .direction-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+        .direction-card.biz{border-top:3px solid #6366f1;}
+        .direction-card.mgmt{border-top:3px solid #ec4899;}
+        .direction-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+        .direction-icon{font-size:22px;}
+        .direction-header h5{font-size:14px;font-weight:700;}
+        .direction-list{list-style:none;padding:0;}
+        .direction-list li{font-size:13px;color:var(--text2);padding:10px 14px;margin-bottom:6px;background:#f8fafc;border-radius:10px;line-height:1.6;border-left:3px solid transparent;transition:all 0.2s;}
+        .direction-card.biz .direction-list li:hover{border-left-color:#6366f1;background:#eef2ff;}
+        .direction-card.mgmt .direction-list li:hover{border-left-color:#ec4899;background:#fdf2f8;}
+
+        /* Warn Box */
+        .warn-box{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fde68a;border-radius:var(--radius);padding:32px;margin-top:36px;}
+        .warn-box h4{font-size:16px;font-weight:700;color:#92400e;margin-bottom:20px;text-align:center;}
+        .warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+        .warn-card{background:white;border-radius:14px;padding:20px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.04);}
+        .warn-emoji{font-size:28px;margin-bottom:8px;}
+        .warn-q{font-size:14px;font-weight:700;color:#78350f;margin-bottom:6px;}
+        .warn-a{font-size:12px;color:#a16207;line-height:1.6;}
+
+        /* Data Link Cards */
+        .data-link-card{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:16px;display:flex;align-items:center;gap:20px;box-shadow:var(--shadow);transition:all 0.3s;}
+        .data-link-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+        .data-link-icon{font-size:36px;flex-shrink:0;}
+        .data-link-info{flex:1;}
+        .data-link-info h4{font-size:16px;font-weight:700;margin-bottom:4px;}
+        .data-link-info p{font-size:13px;color:var(--text2);}
+        .data-link-btn{padding:12px 24px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;transition:all 0.2s;box-shadow:0 4px 12px rgba(99,102,241,0.2);}
+        .data-link-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(99,102,241,0.3);}
+
+        /* Admin Button */
+        .admin-btn{border:none;background:#f1f5f9;padding:6px 14px;border-radius:10px;font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;transition:all 0.2s;margin-left:12px;}
+        .admin-btn:hover{background:#e2e8f0;color:var(--text);}
+        .admin-btn.logged-in{background:#dcfce7;color:#16a34a;}
+
+        /* Upload Panel */
+        .upload-panel{margin-bottom:32px;}
+        .upload-area{border:2px dashed #c7d2fe;border-radius:var(--radius);padding:40px;text-align:center;cursor:pointer;transition:all 0.3s;background:#fafbff;}
+        .upload-area:hover{border-color:var(--accent);background:#eef2ff;}
+        .upload-area.dragover{border-color:var(--accent);background:#eef2ff;transform:scale(1.01);}
+        .upload-icon{font-size:36px;margin-bottom:12px;}
+        .upload-area p{font-size:15px;font-weight:600;margin-bottom:6px;}
+        .upload-area span{font-size:12px;color:var(--text2);}
+        .upload-progress{margin-top:16px;}
+        .progress-bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;}
+        .progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;width:0%;transition:width 0.3s;}
+        #uploadStatus{font-size:12px;color:var(--text2);margin-top:6px;display:block;}
+
+        /* File List */
+        .file-list{display:grid;gap:12px;}
+        .file-item{background:white;border:1px solid var(--border);border-radius:14px;padding:18px 22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow);transition:all 0.2s;}
+        .file-item:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px);}
+        .file-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+        .file-icon.pdf{background:#fef2f2;color:#dc2626;}
+        .file-icon.doc{background:#eff6ff;color:#2563eb;}
+        .file-icon.ppt{background:#fff7ed;color:#ea580c;}
+        .file-icon.img{background:#f0fdf4;color:#16a34a;}
+        .file-icon.other{background:#f8fafc;color:var(--text2);}
+        .file-info{flex:1;min-width:0;}
+        .file-name{font-size:14px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+        .file-meta{font-size:11px;color:var(--text2);}
+        .file-actions{display:flex;gap:8px;flex-shrink:0;}
+        .file-actions a,.file-actions button{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;}
+        .file-actions a{background:#eef2ff;color:var(--accent);}
+        .file-actions a:hover{background:#e0e7ff;}
+        .file-actions button{background:#fef2f2;color:#dc2626;}
+        .file-actions button:hover{background:#fee2e2;}
+        .file-empty{text-align:center;padding:60px 20px;color:var(--text2);}
+        .file-empty-icon{font-size:48px;margin-bottom:12px;opacity:0.5;}
+        .file-empty p{font-size:14px;}
+
+        /* Login Modal */
+        .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;}
+        .modal-box{background:white;border-radius:20px;padding:32px;width:360px;max-width:90vw;box-shadow:0 24px 80px rgba(0,0,0,0.15);animation:slideUp 0.3s ease;}
+        .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+        .modal-header h3{font-size:18px;font-weight:700;}
+        .modal-close{border:none;background:none;font-size:24px;color:var(--text2);cursor:pointer;padding:4px 8px;border-radius:8px;}
+        .modal-close:hover{background:#f1f5f9;}
+        .modal-body{}
+        .form-group{margin-bottom:16px;}
+        .form-group label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--text);}
+        .form-group input{width:100%;padding:12px 16px;border:1px solid var(--border);border-radius:12px;font-size:14px;outline:none;transition:border-color 0.2s;}
+        .form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,0.1);}
+        .form-error{background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:12px;color:#dc2626;margin-bottom:16px;}
+        .form-btn{width:100%;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;font-size:15px;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+        .form-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(99,102,241,0.3);}
+
+        /* Score Board */
+        .score-board{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+        .score-card{background:white;border:2px solid var(--border);border-radius:20px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow);transition:all 0.3s;}
+        .score-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);}
+        .score-card.rank-1{border-color:#fbbf24;background:linear-gradient(135deg,#fffbeb,#fff);}
+        .score-card.rank-2{border-color:#94a3b8;}
+        .score-card.rank-3{border-color:#cd7f32;}
+        .score-rank-badge{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;}
+        .rank-1 .score-rank-badge{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:white;box-shadow:0 3px 12px rgba(245,158,11,0.3);}
+        .rank-2 .score-rank-badge{background:linear-gradient(135deg,#94a3b8,#64748b);color:white;box-shadow:0 3px 12px rgba(100,116,139,0.2);}
+        .rank-3 .score-rank-badge{background:linear-gradient(135deg,#cd7f32,#a0522d);color:white;box-shadow:0 3px 12px rgba(205,127,50,0.2);}
+        .rank-4 .score-rank-badge{background:#f1f5f9;color:var(--text2);}
+        .score-card-name{font-size:15px;font-weight:800;margin-bottom:4px;color:var(--text);}
+        .score-card-total{font-size:32px;font-weight:900;background:linear-gradient(135deg,#6366f1,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;line-height:1;}
+        .score-card.rank-1 .score-card-total{background:linear-gradient(135deg,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+        .score-card-total span{font-size:14px;font-weight:500;-webkit-text-fill-color:var(--text2);}
+        .score-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+        .score-detail-item{background:#f8fafc;border-radius:8px;padding:8px 10px;text-align:center;}
+        .score-detail-item .label{font-size:10px;color:var(--text2);margin-bottom:2px;}
+        .score-detail-item .val{font-size:16px;font-weight:700;color:var(--text);}
+        .score-detail-item .val.empty{color:#cbd5e1;font-weight:400;}
+        .score-likes{display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;background:linear-gradient(135deg,#fef3c7,#fffbeb);border-radius:10px;font-size:13px;font-weight:600;color:#92400e;}
+        .score-likes .like-num{font-size:18px;font-weight:800;color:#d97706;}
+
+        /* Score Admin */
+        .score-admin{background:white;border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-top:24px;box-shadow:var(--shadow);}
+        .score-admin-header h4{font-size:15px;font-weight:700;margin-bottom:16px;}
+        .score-form select,.score-form input[type="number"]{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:10px;font-size:14px;outline:none;transition:border-color 0.2s;}
+        .score-form select:focus,.score-form input:focus{border-color:var(--accent);}
+        .score-form-row{margin-bottom:14px;}
+        .score-form-row label,.score-form-item label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;}
+        .score-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+        .score-form-item{}
+
+        /* Access Gate */
+        .access-gate{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;}
+        .access-gate.hidden{display:none;}
+        .access-box{background:white;border-radius:24px;padding:48px 40px;text-align:center;width:380px;max-width:90vw;box-shadow:0 24px 80px rgba(0,0,0,0.2);}
+        .access-logo{font-size:48px;margin-bottom:16px;}
+        .access-box h2{font-size:22px;font-weight:800;margin-bottom:6px;}
+        .access-box p{font-size:14px;color:var(--text2);margin-bottom:24px;}
+        .access-box input{width:100%;padding:14px 18px;border:2px solid var(--border);border-radius:14px;font-size:15px;text-align:center;outline:none;transition:border-color 0.2s;letter-spacing:2px;}
+        .access-box input:focus{border-color:var(--accent);}
+        .access-error{margin-top:12px;font-size:13px;color:#dc2626;font-weight:500;}
+        .access-btn{width:100%;margin-top:16px;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;font-size:16px;font-weight:600;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s;}
+        .access-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(102,126,234,0.4);}
+
+        .footer{text-align:center;padding:48px 24px;font-size:12px;color:var(--text2);}
+
+        @media(max-width:768px){
+            .page-hd h1{font-size:28px;}.grid-2{grid-template-columns:1fr;}.group-grid{grid-template-columns:1fr;}
+            .nav-tabs button{padding:6px 12px;font-size:11px;}.container{padding:76px 16px 60px;}
+            .sub-tabs button{padding:8px 14px;font-size:12px;}.embed-frame iframe{height:500px;}
+            .data-card iframe{height:500px;}
+            .score-board{grid-template-columns:1fr;}
+            .score-form-grid{grid-template-columns:1fr;}
+            .vip-section{grid-template-columns:1fr;}
+            .direction-grid{grid-template-columns:1fr;}
+            .warn-grid{grid-template-columns:1fr;}
+            .std-row{grid-template-columns:1fr;}
+            .bg-grid{grid-template-columns:1fr;}
+            .sch-time{min-width:90px;padding:12px 14px;font-size:12px;}
+        }
+    </style>
+</head>
+<body>
+
+<!-- 访问口令门 -->
+<div class="access-gate" id="accessGate">
+    <div class="access-box">
+        <div class="access-logo">&#128272;</div>
+        <h2>自拼低价共创</h2>
+        <p>请输入访问口令</p>
+        <input type="password" id="accessCode" placeholder="输入口令后按回车" onkeydown="if(event.key==='Enter')checkAccess()">
+        <div class="access-error" id="accessError" style="display:none;">口令错误，请重新输入</div>
+        <button class="access-btn" onclick="checkAccess()">进 入</button>
+    </div>
+</div>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <div class="nav-brand">自拼低价共创</div>
+        <div class="nav-tabs">
+            <button class="active" onclick="go(0)">前置信息</button>
+            <button onclick="go(1)">目标&分组</button>
+            <button onclick="go(2)">产出标准</button>
+            <button onclick="go(3)">数据看板</button>
+            <button onclick="go(4)">作品展示</button>
+        </div>
+        <button class="admin-btn" onclick="toggleLogin()" id="adminBtn">&#128274; 管理员</button>
+    </div>
+</nav>
+
+<div class="container">
+
+<!-- ===== PAGE 1: 前置信息 ===== -->
+<div class="page active" id="p0">
+    <div class="page-hd">
+        <span class="badge badge-1">Module 01</span>
+        <h1>前置信息输入</h1>
+        <p>共创前必须了解的用户画像与市场洞察</p>
+    </div>
+
+    <div class="sub-tabs" id="subtabs0">
+        <button class="active" onclick="subGo(0,0)">共创背景</button>
+        <button onclick="subGo(0,1)">用户来源</button>
+        <button onclick="subGo(0,2)">主播话术</button>
+        <button onclick="subGo(0,3)">画像对比</button>
+        <button onclick="subGo(0,4)">英语学习需求</button>
+    </div>
+
+    <div class="sub-page active" id="sp0-0">
+        <div class="sec">
+            <div class="sec-title">为什么要做这次共创？</div>
+            <div class="sec-sub">商务转化率持续下滑 + 两条线差异扩大，必须分线单独运营</div>
+
+            <div class="bg-hero">
+                <div class="bg-hero-title">核心问题</div>
+                <div class="bg-hero-text">商务线到课转化率持续走低，同等到课次数下系统性低于大盘3-5pp，且差距在扩大。<br>两条线用户画像、获客来源、转化路径差异越来越大，继续依赖同一套SOP已无法支撑增长。</div>
+            </div>
+
+            <div class="bg-evidence">
+                <h4>数据佐证</h4>
+                <div class="bg-grid">
+                    <div class="bg-card">
+                        <div class="bg-card-label">转化率差距</div>
+                        <div class="bg-card-stat">商务 <span class="red">10.4%</span> vs 大盘 <span class="green">14.0%</span></div>
+                        <div class="bg-card-note">同等到课下差距：1次课+1.7pp → 3次课+4.3pp → 全勤+5.0pp，随到课增加持续扩大</div>
+                    </div>
+                    <div class="bg-card">
+                        <div class="bg-card-label">用户来源完全不同</div>
+                        <div class="bg-card-stat">商务H5 <span class="num">98.5%</span> · 大盘多元分散</div>
+                        <div class="bg-card-note">大盘：CT外呼33.1% + 抖音直播23.3% + 信息流18.8%，触达和转化路径差异巨大</div>
+                    </div>
+                    <div class="bg-card">
+                        <div class="bg-card-label">用户构成差异</div>
+                        <div class="bg-card-stat">商务新客 <span class="num">27.1%</span> · 大盘老客 <span class="num">34.5%</span></div>
+                        <div class="bg-card-note">商务纯新用户比例高出一倍，决策路径短但信任基础薄；大盘回流老用户多，需不同激活策略</div>
+                    </div>
+                    <div class="bg-card">
+                        <div class="bg-card-label">核心瓶颈不同</div>
+                        <div class="bg-card-stat">商务"到了没转" · 大盘"没到就走"</div>
+                        <div class="bg-card-note">商务到课率72.2%但转化低 → 提沟通质量；大盘36.7%从未到课 → 提到课率</div>
+                    </div>
+                    <div class="bg-card">
+                        <div class="bg-card-label">关键杠杆完全不同</div>
+                        <div class="bg-card-stat">商务：沟通深度 · 大盘：摸底测</div>
+                        <div class="bg-card-note">商务课后≥40min转化率22.3%(覆盖仅31%)；大盘摸底测后到课率89.3%(未参与仅38%)</div>
+                    </div>
+                    <div class="bg-card">
+                        <div class="bg-card-label">购买力结构差异</div>
+                        <div class="bg-card-stat">大盘高购买力 <span class="num">40.3%</span> > 商务 <span class="num">32.7%</span></div>
+                        <div class="bg-card-note">商务中等购买力用户占62.4%，该群体转化率仅5.1%，远低于高购买力的8.6%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-conclusion">
+                <div class="bg-conclusion-icon">&#127919;</div>
+                <div>
+                    <h4>共创目标</h4>
+                    <p>基于以上差异，本次共创将商务和大盘<strong>拆分为独立议题</strong>，分别设计针对性的转化策略和运营SOP，目标：商务到课转率+3pp，大盘到课率+5pp，整体扩科率提升。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sub-page" id="sp0-1">
+        <div class="sec">
+            <div class="sec-title">用户来源及画像总结</div>
+            <div class="sec-sub">了解商务和大盘两个渠道的用户来源与获客方式</div>
+            <div class="grid-2">
+                <div class="card profile-card">
+                    <h4>商务用户来源</h4>
+                    <div class="owner">双语商务 · 二级渠道</div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>私域 / 社群</div><div class="ch-desc">前端推广SOP重点突出文档核心内容<br><a href="https://my.feishu.cn/wiki/DdPdw94p7izsokkqaJAcATDCnSd" target="_blank">查看推广SOP详情 &rarr;</a></div></div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>TMK · AI外呼</div><div class="ch-desc">推荐9元小课包<br><a href="https://my.feishu.cn/wiki/UERVwJrCliaC70k3M7icknWpnDc" target="_blank">查看自拼TMK话术 &rarr;</a></div></div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>进校</div><div class="ch-desc">电话为主，打公益课抓手<br><a href="https://m.yuanfudao.com/primary/templates/package?pageId=6535&solutionId=28483&keyfrom=yfd-qudaohezuo-xiaoxue-3yyy-CPA-Gjh3-jinxiao-guanx" target="_blank">进校H5链接 &rarr;</a></div></div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>分销</div><div class="ch-desc">电商平台直接上架29元盒子<br><a href="https://my.feishu.cn/wiki/G9MswIkkHitmGQkSsF1c3YfBn0b" target="_blank">查看分销详情 &rarr;</a></div></div>
+                </div>
+                <div class="card profile-card">
+                    <h4>大盘用户来源</h4>
+                    <div class="owner">信息流 · 直播间 · CTA · 素养App</div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>信息流广告</div><div class="ch-desc">信息流广告投放获客<br><a href="https://m.yuanfudao.com/primary/templates/package?pageId=6234&solutionId=25082&keyfrom=yfd-toufang-xiaoxue-29yyhz-xinxiliu-TT-jingyu-ubl" target="_blank">购买链接 &rarr;</a></div></div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>直播间</div><div class="ch-desc">直播间引流转化（详见"主播话术"分页）</div></div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>CTA</div><div class="ch-desc">销售打电话推广 - 9元课</div></div>
+                    <div class="ch-row"><div class="ch-name"><span class="dot"></span>素养App</div><div class="ch-desc">猿辅导素养App - 广告资源位购买1元课程</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sub-page" id="sp0-2">
+        <div class="sec">
+            <div class="sec-title">直播间主播话术参考</div>
+            <div class="sec-sub">严格按"背景→概念→产品→师资→逼单"逻辑递进</div>
+            <div class="script-section"><div class="script-toggle" onclick="toggle(this)"><span>1. 背景（1分钟）— 制造紧迫感</span><span class="arrow">&#9660;</span></div><div class="script-body">各位家长，您知道吗？现在小学英语新课标要求，孩子三年级就要掌握1600+单词，而且教材已经全英文改版了！很多孩子因为不会拼读单词，从三年级开始就掉队，后面补课花几千块都追不上。其实英美国家的孩子从小就用自然拼读法启蒙，就像我们学拼音一样，先学字母发音规律，再组合拼读。比如字母A发/&aelig;/，T发/t/，组合at就能拼出cat、hat、sat十几个单词。这就是为什么我们要在幼儿园到三年级这个黄金期，让孩子掌握这套母语者的学习方法。</div></div>
+            <div class="script-section"><div class="script-toggle" onclick="toggle(this)"><span>2. 认知（1分钟）— 建立专业信任</span><span class="arrow">&#9660;</span></div><div class="script-body">很多家长以为自然拼读就是背字母，其实完全不一样！真正的自然拼读要教孩子三套本领：<br><br>第一，每个字母的发音规律，比如C不念'西'而是/k/；<br>第二，字母组合的发音，比如sh发/ʃ/，tion发/ʃən/；<br>第三，见词能拆的本事，比如遇到unhappy，马上能拆成un-happy来读。<br><br>我们剑桥大学毕业的外教老师，会手把手教孩子这些规律。学完后，孩子看到陌生单词就像拼拼音一样轻松，背单词效率至少提升3倍！</div></div>
+            <div class="script-section"><div class="script-toggle" onclick="toggle(this)"><span>3. 产品（3分钟）— 课程+书籍+师资</span><span class="arrow">&#9660;</span></div><div class="script-body">我们这套课程由三部分组成，给您完整的学习闭环：<br><br>首先是直播课，由英国利兹大学、剑桥大学毕业的外教主讲，5天10节小班课，当堂连麦纠音；<br>课后配两本教材：《自然拼读第一课》扫码看老师视频讲解，《小学必备单词书》直接用来实战练习；<br>还有班主任1对1督导，每天检查作业，确保孩子学到位。<br><br><strong>课程产品搭配：</strong><br>&#8226; 字母转盘教具 — 上课时老师带着孩子边转边拼<br>&#8226; 《自然拼读第一课》— 配合直播课使用，扫码看嘴型视频<br>&#8226; 《小学必备单词书》— 每周五直播课老师带读<br>&#8226; 拼读日历 — 每天打卡任务</div></div>
+            <div class="script-section"><div class="script-toggle" onclick="toggle(this)"><span>4. 为什么跟猿辅导学（1分钟）</span><span class="arrow">&#9660;</span></div><div class="script-body">猿辅导的自然拼读是全国首家由剑桥授权的，已经累计有至少200w孩子和家长认证过。<br><br>主讲老师是剑桥大学语言学硕士，在伦敦教过5年自然拼读；班主任老师带过2000+孩子。我们的直播课不是放录像，是真人实时互动，当场纠正发音。</div></div>
+            <div class="script-section"><div class="script-toggle" onclick="toggle(this)"><span>5. 逼单（1分钟）— 促成下单</span><span class="arrow">&#9660;</span></div><div class="script-body">现在下单只要29元，包含：<br>&#10003; 10节外教直播课（价值299元）<br>&#10003; 2本正版教材（价值59元）<br>&#10003; 全套拼读教具<br><br>单词书限量赠送！现在花29元做启蒙，比三年级后花2900元补课划算得多！<br><br><strong>核心策略：</strong><br>1. 每个产品绑定"上课使用"场景<br>2. 用老师监督强调参与必要性<br>3. 突出直播不可替代性</div></div>
+        </div>
+    </div>
+
+    <div class="sub-page" id="sp0-3">
+        <div class="sec">
+            <div class="sec-title">商务 & 大盘用户画像对比</div>
+            <div class="sec-sub">春1-9期数据 · 商务10.4万人 vs 大盘14.8万人</div>
+
+            <div class="conclusion-box compact">
+                <div class="conclusion-header">
+                    <span class="conclusion-icon">&#128161;</span>
+                    <h4>核心结论</h4>
+                </div>
+                <div class="conclusion-grid">
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">核心矛盾</div>
+                        <div class="conclusion-text">商务"到了但没转"——到课率72.2%但到课转化仅10.4%；大盘"没到就走了"——36.7%用户从未到课，但到课后转化率高达14.0%</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">用户结构差异</div>
+                        <div class="conclusion-text">商务纯新用户占27.1%（大盘仅13%），渠道来源高度集中H5占98.5%；大盘来源多元（CT外呼33%、抖音23%、信息流19%），且高购买力用户占比40.3%高于商务32.7%</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">关键杠杆</div>
+                        <div class="conclusion-text">商务P0：课后深度沟通(≥40min转化率22.3%，当前覆盖仅31%需提至50%+)；大盘P0：摸底测参与率(参与后到课率89.3% vs 未参与38%，优先CT渠道)</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">结构性短板</div>
+                        <div class="conclusion-text">同等到课次数下商务转化率系统性低于大盘3-5pp，且差距随到课次数增加扩大（全勤：商务16% vs 大盘20.9%），说明商务的问题在沟通质量而非过程覆盖</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">标杆启示</div>
+                        <div class="conclusion-text">商务标杆主管过程指标不高于均值，差距在沟通质量需做话术萃取；大盘标杆团队在摸底测(+6.7pp)、课前沟通(+5.4pp)、答疑参与(+7.3pp)三项显著领先</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="embed-wrap">
+                <a href="https://mkta.fbcontent.cn/2026/5/3561be78d179.html" target="_blank" class="embed-link">&#128279; 在新窗口查看完整看板 &rarr;</a>
+                <div class="embed-frame">
+                    <iframe src="https://mkta.fbcontent.cn/2026/5/3561be78d179.html" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sub-page" id="sp0-4">
+        <div class="sec">
+            <div class="sec-title">英语学习需求 & 课程期望</div>
+            <div class="sec-sub">基于学情问卷调研数据分析</div>
+
+            <div class="conclusion-box compact">
+                <div class="conclusion-header">
+                    <span class="conclusion-icon">&#128202;</span>
+                    <h4>核心结论</h4>
+                </div>
+                <div class="conclusion-grid">
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">学习痛点 · 低年级</div>
+                        <div class="conclusion-text">无基础：缺乏英语兴趣(29-32%)和口语不敢开口(26-27%)是首要障碍；有基础：痛点转为"单词死记硬背"(23%)，但口语障碍(25%)不随基础提升消解</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">学习痛点 · 中高年级</div>
+                        <div class="conclusion-text">困难重心从口语转向书面表达——语法问题(20-22%)和写作困难(12%)逐年递增；4年级是成绩分化关键节点(优秀率从44%降至35%，不及格率升至9%)</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">长期班需求 · 共性</div>
+                        <div class="conclusion-text">"掌握背单词好方法"是全段最核心诉求(23-27%)；阅读方法需求贯穿全段(15-18%)不随年级衰减</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">长期班需求 · 高低年级差异</div>
+                        <div class="conclusion-text">低年级：口语突破优先级最高(26-29%)，家长视"开口说"为起步阶段最高目标；高年级：解题应试需求从16%→20%→18%递增，"冲刺满分"焦虑从4年级起迅速传导(5年级达40%)</div>
+                    </div>
+                    <div class="conclusion-item">
+                        <div class="conclusion-label">课外学习差异</div>
+                        <div class="conclusion-text">低年级无基础超70%无课外班；有基础班课外学习最活跃(仅25%无额外课程)；5年级线下班比例最高(34%)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="embed-wrap">
+                <a href="https://mkta.fbcontent.cn/2026/3/a750f38d0a12.html" target="_blank" class="embed-link">&#128279; 在新窗口查看完整看板 &rarr;</a>
+                <div class="embed-frame">
+                    <iframe src="https://mkta.fbcontent.cn/2026/3/a750f38d0a12.html" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 2: 目标&分组 ===== -->
+<div class="page" id="p1">
+    <div class="page-hd">
+        <span class="badge badge-2">Module 02</span>
+        <h1>共创目标 & 分组安排</h1>
+        <p>明确核心目标，了解团队分组与日程</p>
+    </div>
+
+    <div class="sub-tabs" id="subtabs1">
+        <button class="active" onclick="subGo(1,0)">共创议题</button>
+        <button onclick="subGo(1,1)">分组名单</button>
+        <button onclick="subGo(1,2)">日程安排</button>
+    </div>
+
+    <!-- Sub: 议题 -->
+    <div class="sub-page active" id="sp1-0">
+        <div class="goal-hero">
+            <h3>共创议题：转化率提升 3%</h3>
+            <p>围绕业务侧与管理侧两个维度展开</p>
+        </div>
+
+        <div class="grid-2 sec">
+            <div class="goal-item">
+                <h4>a. 业务侧</h4>
+                <ul>
+                    <li><strong>商务线：</strong>提升3%到转率；扩科率到1.02</li>
+                    <li><strong>大盘线：</strong>提升5%到课率；扩科率到1.06</li>
+                </ul>
+            </div>
+            <div class="goal-item">
+                <h4>b. 管理侧</h4>
+                <div class="goal-main">如何控制小组方差到2%</div>
+                <ul>
+                    <li>如何保证新人在第二期做到前50%</li>
+                    <li>绩差老人解决</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="background:white;border:1px solid var(--border);border-radius:16px;padding:28px;text-align:center;box-shadow:var(--shadow);">
+            <h4 style="font-size:16px;font-weight:700;margin-bottom:8px;">目标达成整体收益</h4>
+            <p style="font-size:15px;color:var(--text2);">转化率提升 &rarr; ROI提升</p>
+        </div>
+    </div>
+
+    <!-- Sub: 分组 -->
+    <div class="sub-page" id="sp1-1">
+        <div class="sec">
+            <div class="sec-title">人员分组名单</div>
+            <div class="sec-sub">5月14日共创 · 共4组</div>
+
+            <div class="group-section">
+                <div class="group-header">
+                    <h4>【大盘】</h4>
+                    <p>议题1：到课率提升5pp，到课转率维稳<br>议题2：思维扩科比如何提升到1.06</p>
+                </div>
+                <div class="group-grid">
+                    <div class="group-card">
+                        <h5>第1组「大盘小低」</h5>
+                        <div class="member-list">
+                            <span class="member-tag">马晓楠</span>
+                            <span class="member-tag">曹志博</span>
+                            <span class="member-tag">徐子杰</span>
+                            <span class="member-tag">黄宇皓</span>
+                            <span class="member-tag">吴慧男</span>
+                            <span class="member-tag">陈洋</span>
+                            <span class="member-tag">李静</span>
+                        </div>
+                    </div>
+                    <div class="group-card">
+                        <h5>第2组「大盘小高」</h5>
+                        <div class="member-list">
+                            <span class="member-tag">李萧航</span>
+                            <span class="member-tag">张晓磊</span>
+                            <span class="member-tag">白玉婷</span>
+                            <span class="member-tag">韩新语</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="group-section">
+                <div class="group-header" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3);border-color:#f9a8d4;">
+                    <h4 style="color:#be185d;">【商务】</h4>
+                    <p style="color:#ec4899;">议题1：到课率维稳，到课转率提升3pp<br>议题2：思维扩科比如何提升到1.02</p>
+                </div>
+                <div class="group-grid">
+                    <div class="group-card pink">
+                        <h5>第3组「商务小低」</h5>
+                        <div class="member-list">
+                            <span class="member-tag">郭彤彤</span>
+                            <span class="member-tag">林泽华</span>
+                            <span class="member-tag">鄢红岩</span>
+                            <span class="member-tag">华晶</span>
+                            <span class="member-tag">于雅婷</span>
+                            <span class="member-tag">毕臣</span>
+                            <span class="member-tag">宋宋</span>
+                        </div>
+                    </div>
+                    <div class="group-card pink">
+                        <h5>第4组「商务小高」</h5>
+                        <div class="member-list">
+                            <span class="member-tag">阚敏</span>
+                            <span class="member-tag">韩星宇</span>
+                            <span class="member-tag">王岚</span>
+                            <span class="member-tag">梁孟飞</span>
+                            <span class="member-tag">杨兹益</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vip-section">
+                <div class="vip-card guest">
+                    <div class="vip-icon">&#127775;</div>
+                    <div class="vip-info">
+                        <h5>嘉宾</h5>
+                        <p>参与评审、提问、打分</p>
+                    </div>
+                    <div class="vip-names">
+                        <span class="vip-tag guest-tag">张展</span>
+                        <span class="vip-tag guest-tag">潘思彤</span>
+                        <span class="vip-tag guest-tag">梁孟飞</span>
+                    </div>
+                </div>
+                <div class="vip-card support">
+                    <div class="vip-icon">&#128170;</div>
+                    <div class="vip-info">
+                        <h5>场外援助</h5>
+                        <p>随时支援各组讨论</p>
+                    </div>
+                    <div class="vip-names">
+                        <span class="vip-tag support-tag">牟桂荣</span>
+                        <span class="vip-tag support-tag">杨兹益</span>
+                        <span class="vip-tag support-tag">宋宋</span>
+                        <span class="vip-tag support-tag">杨晨</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sub: 日程 -->
+    <div class="sub-page" id="sp1-2">
+        <div class="sec">
+            <div class="sec-title">日程安排</div>
+            <div class="sec-sub">以现场对话共创为主，每环节结束时间不固定</div>
+
+            <!-- 议题准备阶段 -->
+            <div class="sch-block prep">
+                <div class="sch-day-bar prep-bar">
+                    <span class="sch-day-icon">&#128218;</span>
+                    <span class="sch-day-label">5.7 - 5.13</span>
+                    <span class="sch-day-desc">议题准备</span>
+                </div>
+                <div class="sch-items">
+                    <div class="sch-item">
+                        <div class="sch-time">会前</div>
+                        <div class="sch-detail">
+                            <div class="sch-content">1、历史数据展示，接下来的数据目标</div>
+                            <div class="sch-content">2、方案呈现的标准：做那些动作、具体执行细节、如何保证有效落地</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 周四 -->
+            <div class="sch-block day1">
+                <div class="sch-day-bar day1-bar">
+                    <span class="sch-day-icon">&#128197;</span>
+                    <span class="sch-day-label">周四 · 5月14日</span>
+                    <span class="sch-day-desc">业务侧问题</span>
+                </div>
+                <div class="sch-items">
+                    <div class="sch-item">
+                        <div class="sch-time">12:00-12:30</div>
+                        <div class="sch-detail">
+                            <div class="sch-topic">业务侧问题</div>
+                            <div class="sch-content">前情信息输入、任务布置</div>
+                        </div>
+                    </div>
+                    <div class="sch-item">
+                        <div class="sch-time">12:30-16:00</div>
+                        <div class="sch-detail">
+                            <div class="sch-content">分组讨论产出</div>
+                        </div>
+                    </div>
+                    <div class="sch-item rest">
+                        <div class="sch-time">16:00-17:00</div>
+                        <div class="sch-detail"><div class="sch-content">休息</div></div>
+                    </div>
+                    <div class="sch-item">
+                        <div class="sch-time">17:00-19:00</div>
+                        <div class="sch-detail">
+                            <div class="sch-content">首次汇报+提问+互相打分</div>
+                        </div>
+                    </div>
+                    <div class="sch-item">
+                        <div class="sch-time">19:00-</div>
+                        <div class="sch-detail">
+                            <div class="sch-topic">业务侧问题</div>
+                            <div class="sch-content">团队复盘+修改方案</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 周五 -->
+            <div class="sch-block day2">
+                <div class="sch-day-bar day2-bar">
+                    <span class="sch-day-icon">&#128197;</span>
+                    <span class="sch-day-label">周五 · 5月15日</span>
+                    <span class="sch-day-desc">管理侧问题</span>
+                </div>
+                <div class="sch-items">
+                    <div class="sch-item highlight-item">
+                        <div class="sch-time">12:00-14:00</div>
+                        <div class="sch-detail">
+                            <div class="sch-content sch-highlight">&#127942; 业务侧最终方案呈现</div>
+                        </div>
+                    </div>
+                    <div class="sch-item">
+                        <div class="sch-time">14:00-16:00</div>
+                        <div class="sch-detail">
+                            <div class="sch-topic">管理侧问题</div>
+                            <div class="sch-content">分组讨论产出</div>
+                        </div>
+                    </div>
+                    <div class="sch-item rest">
+                        <div class="sch-time">16:00-17:00</div>
+                        <div class="sch-detail"><div class="sch-content">休息</div></div>
+                    </div>
+                    <div class="sch-item">
+                        <div class="sch-time">18:00-20:00</div>
+                        <div class="sch-detail">
+                            <div class="sch-content">首次汇报+提问+互相打分</div>
+                        </div>
+                    </div>
+                    <div class="sch-item">
+                        <div class="sch-time">20:00-22:00</div>
+                        <div class="sch-detail">
+                            <div class="sch-topic">管理侧问题</div>
+                            <div class="sch-content">团队复盘+修改</div>
+                        </div>
+                    </div>
+                    <div class="sch-item highlight-item">
+                        <div class="sch-time">22:00-</div>
+                        <div class="sch-detail">
+                            <div class="sch-content sch-highlight">&#127942; 管理侧最终方案呈现</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 后续验收 -->
+            <div class="sch-block follow">
+                <div class="sch-day-bar follow-bar">
+                    <span class="sch-day-icon">&#9989;</span>
+                    <span class="sch-day-label">后续验收</span>
+                    <span class="sch-day-desc">期次复盘</span>
+                </div>
+                <div class="sch-items">
+                    <div class="sch-item">
+                        <div class="sch-time">两期后</div>
+                        <div class="sch-detail">
+                            <div class="sch-content">两期之后回收方案落地情况及数据达成情况</div>
+                            <div class="sch-content">方案落地中有哪些问题？团队做了哪些优化调整？</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="schedule-note">&#9888;&#65039; 备注：以上时间仅供参考，因现场以对话共创为主，每环节结束时间不固定，具体安排以现场实际情况为准</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 3: 产出标准 ===== -->
+<div class="page" id="p2">
+    <div class="page-hd">
+        <span class="badge badge-3">Module 03</span>
+        <h1>方案产出标准</h1>
+        <p>明确产出要求，让共创讨论有的放矢</p>
+    </div>
+
+    <!-- 四个必答问题 - 最醒目 -->
+    <div class="warn-box" style="margin-top:0;margin-bottom:36px;">
+        <h4>&#9888;&#65039; 方案中必须回答的四个问题</h4>
+        <div class="warn-grid">
+            <div class="warn-card">
+                <div class="warn-emoji">&#128161;</div>
+                <div class="warn-q">创新性在哪？</div>
+                <div class="warn-a">哪里和过往不同？用了什么新方法、新工具、新视角？</div>
+            </div>
+            <div class="warn-card">
+                <div class="warn-emoji">&#128170;</div>
+                <div class="warn-q">竞争力在哪？</div>
+                <div class="warn-a">比市面上的服务好在哪？用户为什么选我们而不是别家？</div>
+            </div>
+            <div class="warn-card">
+                <div class="warn-emoji">&#9989;</div>
+                <div class="warn-q">落地性如何？</div>
+                <div class="warn-a">怎么确保能坚持做下去？有没有机制保障不会虎头蛇尾？</div>
+            </div>
+            <div class="warn-card">
+                <div class="warn-emoji">&#128200;</div>
+                <div class="warn-q">效果预期多好？</div>
+                <div class="warn-a">做完在数据上如何体现？给出预期数据提升的量化目标</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 产出要求 - 精简横排 -->
+    <div class="sec">
+        <div class="sec-title">最终交付物</div>
+        <div class="sec-sub">每组需交付以下三项成果</div>
+        <div class="std-row">
+            <div class="std-row-item">
+                <span class="std-row-num">01</span>
+                <div>
+                    <h4>关键战役SOP</h4>
+                    <p>可执行的SOP文档 + 团队解读，含关键动作步骤、负责人和时间节点</p>
+                </div>
+            </div>
+            <div class="std-row-item">
+                <span class="std-row-num">02</span>
+                <div>
+                    <h4>行动计划</h4>
+                    <p>人事物表格，按"谁-做什么-何时完成"拆解到人，含数据回收节点</p>
+                </div>
+            </div>
+            <div class="std-row-item">
+                <span class="std-row-num">03</span>
+                <div>
+                    <h4>运转机制</h4>
+                    <p>高级主管行事历、复盘机制和流程、数据监控机制和流程</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 方向参考 - 最后 -->
+    <div class="sec">
+        <div class="sec-title">方向参考</div>
+        <div class="sec-sub">各议题可探索的方向，供讨论时参考</div>
+        <div class="direction-grid">
+            <div class="direction-card biz">
+                <div class="direction-header">
+                    <span class="direction-icon">&#128200;</span>
+                    <h5>大盘 · 到课率提升</h5>
+                </div>
+                <ul class="direction-list">
+                    <li>摸底测参与率提升（参与后到课率89.3%）</li>
+                    <li>CT渠道专项突破（首课到课率仅46%）</li>
+                    <li>课前触达策略优化和到课激励机制</li>
+                    <li>加微缺口补齐（87.8%→92%+）</li>
+                </ul>
+            </div>
+            <div class="direction-card biz">
+                <div class="direction-header">
+                    <span class="direction-icon">&#128176;</span>
+                    <h5>商务 · 到课转率提升</h5>
+                </div>
+                <ul class="direction-list">
+                    <li>课后深度沟通覆盖率（31%→50%+）</li>
+                    <li>标杆话术萃取（质量而非数量）</li>
+                    <li>答疑→转化衔接动作优化</li>
+                    <li>课前5min+沟通覆盖率提升（26%→35%+）</li>
+                </ul>
+            </div>
+            <div class="direction-card mgmt">
+                <div class="direction-header">
+                    <span class="direction-icon">&#128101;</span>
+                    <h5>管理 · 控制小组方差</h5>
+                </div>
+                <ul class="direction-list">
+                    <li>新人带教SOP：保证第二期做到前50%</li>
+                    <li>绩差老人1v1诊断+专项训练</li>
+                    <li>每日关键行为动作的可视化看板</li>
+                    <li>PK机制与协作互助氛围建设</li>
+                </ul>
+            </div>
+            <div class="direction-card mgmt">
+                <div class="direction-header">
+                    <span class="direction-icon">&#128640;</span>
+                    <h5>管理 · 扩科率提升</h5>
+                </div>
+                <ul class="direction-list">
+                    <li>扩科时机判断：什么阶段用户最适合推荐</li>
+                    <li>英语→思维自然过渡话术设计</li>
+                    <li>英语+思维组合优惠策略</li>
+                    <li>扩科漏斗各环节转化数据追踪</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== PAGE 4: 数据看板 ===== -->
+<div class="page" id="p3">
+    <div class="page-hd">
+        <span class="badge badge-4">Module 04</span>
+        <h1>数据参考看板</h1>
+        <p>最近几期的业务数据，供共创讨论中随时翻看</p>
+    </div>
+
+    <div class="data-link-card">
+        <div class="data-link-icon">&#128202;</div>
+        <div class="data-link-info">
+            <h4>英语素养数据汇总</h4>
+            <p>包含各期转化率、到课率、扩科率等核心指标</p>
+        </div>
+        <a href="https://shimo.zhenguanyu.com/sheets/q5jy5blQlNERC9GD/MODOC/" target="_blank" class="data-link-btn">打开查看 &rarr;</a>
+    </div>
+
+    <div class="data-link-card">
+        <div class="data-link-icon">&#128200;</div>
+        <div class="data-link-info">
+            <h4>业务数据参考</h4>
+            <p>商务线与大盘线分渠道业务数据对比</p>
+        </div>
+        <a href="https://shimo.zhenguanyu.com/sheets/A1wyzb9L1bQKtvO2/mYOem/" target="_blank" class="data-link-btn">打开查看 &rarr;</a>
+    </div>
+</div>
+
+<!-- ===== PAGE 5: 作品展示 ===== -->
+<div class="page" id="p4">
+    <div class="page-hd">
+        <span class="badge badge-4">Module 05</span>
+        <h1>作品展示</h1>
+        <p>各小组共创成果与评分排行</p>
+    </div>
+
+    <!-- 评分排行榜 -->
+    <div class="sec">
+        <div class="sec-title">&#127942; 小组评分排行</div>
+        <div class="sec-sub">4轮评分(每轮1-10分) + 点赞卡(每张=2分)</div>
+        <div class="score-board" id="scoreBoard"></div>
+
+        <!-- 管理员评分录入 -->
+        <div class="score-admin" id="scoreAdmin" style="display:none;">
+            <div class="score-admin-header">
+                <h4>&#9999;&#65039; 录入/修改评分</h4>
+            </div>
+            <div class="score-form">
+                <div class="score-form-row">
+                    <label>选择小组</label>
+                    <select id="scoreGroup">
+                        <option value="0">第1组「大盘小低」</option>
+                        <option value="1">第2组「大盘小高」</option>
+                        <option value="2">第3组「商务小低」</option>
+                        <option value="3">第4组「商务小高」</option>
+                    </select>
+                </div>
+                <div class="score-form-grid">
+                    <div class="score-form-item">
+                        <label>业务侧首次汇报</label>
+                        <input type="number" id="score_r1" min="0" max="10" step="0.1" placeholder="0-10">
+                    </div>
+                    <div class="score-form-item">
+                        <label>业务侧最终方案</label>
+                        <input type="number" id="score_r2" min="0" max="10" step="0.1" placeholder="0-10">
+                    </div>
+                    <div class="score-form-item">
+                        <label>管理侧首次汇报</label>
+                        <input type="number" id="score_r3" min="0" max="10" step="0.1" placeholder="0-10">
+                    </div>
+                    <div class="score-form-item">
+                        <label>管理侧最终方案</label>
+                        <input type="number" id="score_r4" min="0" max="10" step="0.1" placeholder="0-10">
+                    </div>
+                </div>
+                <div class="score-form-row">
+                    <label>&#128077; 点赞卡数量</label>
+                    <input type="number" id="score_likes" min="0" step="1" placeholder="获得的点赞卡张数">
+                </div>
+                <button class="form-btn" onclick="saveScore()" style="margin-top:12px;">保存评分</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文件上传 -->
+    <div class="upload-panel" id="uploadPanel" style="display:none;">
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">&#128228;</div>
+            <p>点击或拖拽文件到此处上传</p>
+            <span>支持 PDF、PPT、Word、图片等格式，单文件最大50MB</span>
+            <input type="file" id="fileInput" style="display:none;" multiple>
+        </div>
+        <div class="upload-progress" id="uploadProgress" style="display:none;">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <span id="uploadStatus">上传中...</span>
+        </div>
+    </div>
+
+    <div class="sec">
+        <div class="sec-title">已上传文件</div>
+        <div class="sec-sub" id="fileCount">加载中...</div>
+        <div class="file-list" id="fileList"></div>
+        <div class="file-empty" id="fileEmpty" style="display:none;">
+            <div class="file-empty-icon">&#128194;</div>
+            <p>暂无上传文件</p>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- 登录弹窗 -->
+<div class="modal-overlay" id="loginModal" style="display:none;" onclick="if(event.target===this)closeLogin()">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3>&#128274; 管理员登录</h3>
+            <button class="modal-close" onclick="closeLogin()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>账号</label>
+                <input type="text" id="loginUser" placeholder="请输入管理员账号">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="loginPass" placeholder="请输入密码" onkeydown="if(event.key==='Enter')doLogin()">
+            </div>
+            <div class="form-error" id="loginError" style="display:none;"></div>
+            <button class="form-btn" onclick="doLogin()">登 录</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">自拼低价共创 · 英语素养业务团队</footer>
+
+<script>
+let isAdmin = false;
+
+async function checkAccess(){
+    const code = document.getElementById('accessCode').value.trim();
+    const errEl = document.getElementById('accessError');
+    errEl.style.display='none';
+    try{
+        const res = await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code})});
+        const data = await res.json();
+        if(data.success){
+            document.getElementById('accessGate').classList.add('hidden');
+        } else {
+            errEl.style.display='block';
+            document.getElementById('accessCode').value='';
+            document.getElementById('accessCode').focus();
+        }
+    }catch(e){
+        errEl.textContent='网络错误';
+        errEl.style.display='block';
+    }
+}
+
+function go(i){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-tabs button').forEach(b=>b.classList.remove('active'));
+    document.getElementById('p'+i).classList.add('active');
+    document.querySelectorAll('.nav-tabs button')[i].classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(i === 4){ loadFiles(); loadScores(); }
+}
+function subGo(page,i){
+    const subs=document.querySelectorAll('[id^="sp'+page+'-"]');
+    const tabs=document.getElementById('subtabs'+page).querySelectorAll('button');
+    subs.forEach(s=>s.classList.remove('active'));
+    tabs.forEach(t=>t.classList.remove('active'));
+    document.getElementById('sp'+page+'-'+i).classList.add('active');
+    tabs[i].classList.add('active');
+}
+function toggle(el){
+    el.classList.toggle('open');
+    el.nextElementSibling.classList.toggle('open');
+}
+
+// Admin login
+function toggleLogin(){
+    if(isAdmin){ doLogout(); return; }
+    document.getElementById('loginModal').style.display='flex';
+    document.getElementById('loginUser').focus();
+}
+function closeLogin(){ document.getElementById('loginModal').style.display='none'; }
+
+async function doLogin(){
+    const user = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const errEl = document.getElementById('loginError');
+    errEl.style.display='none';
+    try{
+        const res = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:user,password:pass})});
+        const data = await res.json();
+        if(data.success){
+            isAdmin = true;
+            closeLogin();
+            updateAdminUI();
+            loadFiles();
+        } else {
+            errEl.textContent = data.message || '登录失败';
+            errEl.style.display='block';
+        }
+    }catch(e){
+        errEl.textContent = '网络错误，请确认服务器已启动';
+        errEl.style.display='block';
+    }
+}
+
+async function doLogout(){
+    await fetch('/api/logout',{method:'POST'});
+    isAdmin = false;
+    updateAdminUI();
+}
+
+function updateAdminUI(){
+    const btn = document.getElementById('adminBtn');
+    const panel = document.getElementById('uploadPanel');
+    const scoreAdmin = document.getElementById('scoreAdmin');
+    if(isAdmin){
+        btn.innerHTML = '&#9989; 已登录';
+        btn.classList.add('logged-in');
+        panel.style.display = 'block';
+        scoreAdmin.style.display = 'block';
+    } else {
+        btn.innerHTML = '&#128274; 管理员';
+        btn.classList.remove('logged-in');
+        panel.style.display = 'none';
+        scoreAdmin.style.display = 'none';
+    }
+    loadFiles();
+    loadScores();
+}
+
+// File upload
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('fileInput');
+
+uploadArea.addEventListener('click', ()=> fileInput.click());
+uploadArea.addEventListener('dragover', e=>{ e.preventDefault(); uploadArea.classList.add('dragover'); });
+uploadArea.addEventListener('dragleave', ()=> uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e=>{
+    e.preventDefault();
+    uploadArea.classList.remove('dragover');
+    if(e.dataTransfer.files.length) uploadFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', ()=>{ if(fileInput.files.length) uploadFiles(fileInput.files); });
+
+async function uploadFiles(files){
+    const progress = document.getElementById('uploadProgress');
+    const fill = document.getElementById('progressFill');
+    const status = document.getElementById('uploadStatus');
+    progress.style.display = 'block';
+
+    for(let i=0; i<files.length; i++){
+        status.textContent = `上传中 (${i+1}/${files.length}): ${files[i].name}`;
+        fill.style.width = '30%';
+        const formData = new FormData();
+        formData.append('file', files[i]);
+        try{
+            const res = await fetch('/api/upload',{method:'POST',body:formData});
+            if(res.ok){ fill.style.width = '100%'; }
+            else { const d = await res.json(); status.textContent = `上传失败: ${d.message}`; }
+        }catch(e){ status.textContent = '上传失败: 网络错误'; }
+    }
+    status.textContent = '上传完成！';
+    setTimeout(()=>{ progress.style.display='none'; fill.style.width='0%'; }, 2000);
+    fileInput.value = '';
+    loadFiles();
+}
+
+// File list
+async function loadFiles(){
+    try{
+        const res = await fetch('/api/files');
+        const files = await res.json();
+        const list = document.getElementById('fileList');
+        const empty = document.getElementById('fileEmpty');
+        const count = document.getElementById('fileCount');
+
+        if(files.length === 0){
+            list.innerHTML = '';
+            empty.style.display = 'block';
+            count.textContent = '暂无文件';
+            return;
+        }
+        empty.style.display = 'none';
+        count.textContent = `共 ${files.length} 个文件`;
+        list.innerHTML = files.map(f => {
+            const icon = getFileIcon(f.displayName);
+            const size = formatSize(f.size);
+            const time = new Date(f.uploadTime).toLocaleString('zh-CN');
+            const deleteBtn = isAdmin ? `<button onclick="deleteFile('${f.filename}')">删除</button>` : '';
+            return `<div class="file-item">
+                <div class="file-icon ${icon.cls}">${icon.emoji}</div>
+                <div class="file-info">
+                    <div class="file-name">${f.displayName}</div>
+                    <div class="file-meta">${size} · ${time}</div>
+                </div>
+                <div class="file-actions">
+                    <a href="/uploads/${encodeURIComponent(f.filename)}" target="_blank" download>下载</a>
+                    ${deleteBtn}
+                </div>
+            </div>`;
+        }).join('');
+    }catch(e){
+        document.getElementById('fileCount').textContent = '加载失败（请确认服务器已启动）';
+    }
+}
+
+async function deleteFile(filename){
+    if(!confirm('确认删除该文件？')) return;
+    await fetch(`/api/files/${encodeURIComponent(filename)}`,{method:'DELETE'});
+    loadFiles();
+}
+
+function getFileIcon(name){
+    const ext = name.split('.').pop().toLowerCase();
+    if(['pdf'].includes(ext)) return {emoji:'📄',cls:'pdf'};
+    if(['doc','docx'].includes(ext)) return {emoji:'📝',cls:'doc'};
+    if(['ppt','pptx'].includes(ext)) return {emoji:'📊',cls:'ppt'};
+    if(['png','jpg','jpeg','gif','webp'].includes(ext)) return {emoji:'🖼️',cls:'img'};
+    return {emoji:'📎',cls:'other'};
+}
+
+function formatSize(bytes){
+    if(bytes < 1024) return bytes + ' B';
+    if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1024/1024).toFixed(1) + ' MB';
+}
+
+// Scores
+const ROUND_LABELS = ['业务侧首次', '业务侧最终', '管理侧首次', '管理侧最终'];
+
+async function loadScores(){
+    try{
+        const res = await fetch('/api/scores');
+        const scores = await res.json();
+        renderScoreBoard(scores);
+    }catch(e){}
+}
+
+function renderScoreBoard(scores){
+    const board = document.getElementById('scoreBoard');
+    const ranked = scores.map((g,i) => {
+        const roundTotal = g.rounds.reduce((s,v)=> s+(v||0), 0);
+        const likeBonus = (g.likes||0) * 2;
+        return {...g, index:i, roundTotal, likeBonus, total: roundTotal + likeBonus};
+    }).sort((a,b) => b.total - a.total);
+
+    board.innerHTML = ranked.map((g, rank) => {
+        const rankNum = rank + 1;
+        const rankClass = 'rank-' + rankNum;
+        const roundsHtml = g.rounds.map((v,i) => `
+            <div class="score-detail-item">
+                <div class="label">${ROUND_LABELS[i]}</div>
+                <div class="val ${v===null?'empty':''}">${v !== null ? v.toFixed(1) : '-'}</div>
+            </div>`).join('');
+        const totalDisplay = g.total > 0 ? g.total.toFixed(1) : '-';
+        return `<div class="score-card ${rankClass}">
+            <div class="score-rank-badge">${rankNum}</div>
+            <div class="score-card-name">${g.name}</div>
+            <div class="score-card-total">${totalDisplay} <span>分</span></div>
+            <div class="score-detail-grid">${roundsHtml}</div>
+            <div class="score-likes">&#128077; 点赞卡 <span class="like-num">${g.likes||0}</span> 张 (+${(g.likes||0)*2}分)</div>
+        </div>`;
+    }).join('');
+}
+
+async function saveScore(){
+    const groupIndex = parseInt(document.getElementById('scoreGroup').value);
+    const rounds = [
+        document.getElementById('score_r1').value ? parseFloat(document.getElementById('score_r1').value) : null,
+        document.getElementById('score_r2').value ? parseFloat(document.getElementById('score_r2').value) : null,
+        document.getElementById('score_r3').value ? parseFloat(document.getElementById('score_r3').value) : null,
+        document.getElementById('score_r4').value ? parseFloat(document.getElementById('score_r4').value) : null
+    ];
+    const likes = parseInt(document.getElementById('score_likes').value) || 0;
+    try{
+        const res = await fetch('/api/scores',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({groupIndex,rounds,likes})});
+        if(res.ok){ loadScores(); alert('评分已保存！'); }
+        else { alert('保存失败'); }
+    }catch(e){ alert('网络错误'); }
+}
+
+// When group select changes, load existing scores into form
+document.getElementById('scoreGroup').addEventListener('change', loadScoreForm);
+async function loadScoreForm(){
+    try{
+        const res = await fetch('/api/scores');
+        const scores = await res.json();
+        const idx = parseInt(document.getElementById('scoreGroup').value);
+        const g = scores[idx];
+        document.getElementById('score_r1').value = g.rounds[0] !== null ? g.rounds[0] : '';
+        document.getElementById('score_r2').value = g.rounds[1] !== null ? g.rounds[1] : '';
+        document.getElementById('score_r3').value = g.rounds[2] !== null ? g.rounds[2] : '';
+        document.getElementById('score_r4').value = g.rounds[3] !== null ? g.rounds[3] : '';
+        document.getElementById('score_likes').value = g.likes || '';
+    }catch(e){}
+}
+
+// Check session on load
+(async function(){
+    try{
+        const res = await fetch('/api/session');
+        const data = await res.json();
+        if(data.hasAccess){
+            document.getElementById('accessGate').classList.add('hidden');
+        }
+        if(data.isAdmin){ isAdmin = true; updateAdminUI(); }
+    }catch(e){}
+})();
+</script>
+
+</body>
+</html>

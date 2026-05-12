@@ -1,0 +1,13 @@
+{
+  "env": {
+    "NO_PROXY": "shimo-mcp.zhenguanyu.com"
+  },
+  "mcpServers": {
+    "shimo": {
+      "url": "https://shimo-mcp.zhenguanyu.com/sse",
+      "headers": {
+        "X-Shimo-Token": "e13ce79d9c08857214cff2869038cdd113af24fa783854908d29e3fc5626c5d3a98ede5fda5b13b58f6df951f21deea934d3ab036a8e6140ad1ef41fc78dff45"
+      }
+    }
+  }
+}
